@@ -75,4 +75,87 @@ Consultée le 2026-12-10.
 
 ## 3. Versions figées des projets
 
-À compléter après la génération des trois projets.
+Relevées le 2026-12-10 dans les fichiers du dépôt (`pom.xml`,
+`maven-wrapper.properties`, `package.json`) et, pour les paquets npm,
+avec `npm ls --depth=0` (version réellement installée d'après le
+fichier `package-lock.json`).
+
+### api/ (Spring Boot)
+
+Généré avec Spring Initializr (https://start.spring.io) : projet
+Maven, langage Java, paquet `com.benkan.api`.
+
+| Élément | Version | Source |
+|---|---|---|
+| Spring Boot | 4.2.0 | `pom.xml` (parent `spring-boot-starter-parent`) |
+| Java cible | 25 | `pom.xml` (propriété `java.version`) |
+| Maven (via `mvnw`) | 3.10.2 | `.mvn/wrapper/maven-wrapper.properties` |
+| Maven Wrapper | 3.3.4 | `.mvn/wrapper/maven-wrapper.properties` |
+
+Dépendances choisies : Spring Web (`spring-boot-starter-webmvc`),
+Validation (`spring-boot-starter-validation`), Actuator
+(`spring-boot-starter-actuator`), plus leurs dépendances de test
+générées par Initializr. Aucune base de données, aucune sécurité.
+
+### admin/ (Angular)
+
+Généré avec `ng new` (Angular CLI 22.0.3) : routage, styles CSS, sans
+rendu côté serveur (SSR), composants standalone, mode strict, tests
+avec Vitest (valeur par défaut d'Angular 22).
+
+| Élément | Version installée | Contrainte dans `package.json` |
+|---|---|---|
+| Angular (`@angular/core`) | 22.3.3 | `^22.0.0` |
+| Angular CLI du projet (`@angular/cli`) | 22.3.1 | `^22.0.3` |
+| `@angular/build` | 22.3.1 | `^22.0.3` |
+| TypeScript | 6.0.3 | `~6.0.2` |
+| RxJS | 7.8.2 | `~7.8.0` |
+| Vitest | 4.1.12 | `^4.0.8` |
+
+Remarque : le symbole `^` autorise npm à installer la dernière version
+mineure. C'est pourquoi le projet utilise Angular 22.3.x, alors que le
+CLI installé globalement est en 22.0.3. Les deux sont compatibles
+(même version majeure 22). Les commandes `npm run ...` utilisent le
+CLI local du projet.
+
+### mobile/ (Expo / React Native)
+
+Généré avec la commande officielle
+`npx create-expo-app@latest mobile --template blank-typescript --no-agents-md`
+(create-expo-app 5.0.0).
+
+| Élément | Version installée | Contrainte dans `package.json` |
+|---|---|---|
+| Expo SDK (`expo`) | 58.1.2 | `~58.1.2` |
+| React Native | 0.88.2 | `0.88.2` |
+| React | 19.3.0 | `19.3.0` |
+| TypeScript | 6.0.3 | `~6.0.3` |
+| `expo-status-bar` | 58.0.6 | `~58.0.6` |
+| `@types/react` | 19.3.3 | `~19.3.0` |
+
+## 4. Vérifications réalisées (2026-12-10)
+
+Toutes ont été lancées dans l'environnement Linux décrit en section 1,
+pas sur le poste Windows.
+
+| Projet | Commande | Résultat |
+|---|---|---|
+| api | `./mvnw verify` | BUILD SUCCESS, 1 test exécuté, 0 échec (Java 25.0.3) |
+| api | `java -jar target/api-0.0.1-SNAPSHOT.jar` puis `GET /actuator/health` | `{"status":"UP"}` |
+| admin | `npx ng build` | Compilation réussie |
+| admin | `npx ng test --watch=false` | 1 fichier de test, 2 tests réussis |
+| mobile | `npx expo install --check` | « Dependencies are up to date » |
+| mobile | `npx tsc --noEmit` | Aucune erreur de type |
+| mobile | `npx expo export --platform android` | Bundle JavaScript Android généré (595 modules) |
+| mobile | `npx expo-doctor@latest` | 18/20 contrôles réussis. Les 2 échecs viennent du réseau : l'environnement de vérification n'avait pas accès à `exp.host` ni à React Native Directory. Ces deux contrôles ne sont donc pas vérifiés. |
+
+Non vérifié :
+- exécution de l'application mobile sur un téléphone, un émulateur
+  Android ou Expo Go ;
+- ouverture de l'interface `admin/` dans un navigateur (`ng serve`) ;
+- toutes les commandes ci-dessus sur le poste Windows.
+
+Point connu : `npm audit` signale dans `mobile/` 3 vulnérabilités de
+gravité modérée dans `minimatch`, une dépendance indirecte d'Expo. Le
+correctif automatique (`npm audit fix --force`) installerait Expo 52,
+un retour en arrière majeur. Il n'a donc pas été appliqué.
