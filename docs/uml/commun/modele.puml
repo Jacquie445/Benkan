@@ -1,0 +1,27 @@
+' ============================================================
+' MODÈLE À COPIER pour créer un nouveau diagramme
+' 1. Copier ce fichier dans le bon sous-dossier (ex. sequence/)
+' 2. Le renommer selon la convention (ex. seq-authentification.puml)
+' 3. Remplir l'en-tête, puis remplacer le contenu d'exemple
+' ------------------------------------------------------------
+' Diagramme  : <type> - <sujet>
+' Figure n°  : <numéro dans le mémoire, ou "à attribuer">
+' Auteure    : <Prénom>
+' Date       : <jj/mm/aaaa>
+' Statut     : brouillon | à relire | validé
+' Source     : <besoin ou cas d'utilisation concerné, ex. BF-003>
+' ============================================================
+@startuml
+!include ../commun/style.iuml
+
+' Pas de "title" : la légende de la figure est mise dans Word,
+' sous la figure, comme l'exige le guide de rédaction.
+
+' --- Contenu d'exemple, à remplacer ---
+left to right direction
+actor "Acteur" as A
+rectangle "Benkan" {
+  usecase "Cas d'utilisation" as UC1
+}
+A --> UC1
+@enduml

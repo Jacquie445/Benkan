@@ -1,0 +1,43 @@
+' ============================================================
+' Style commun à tous les diagrammes PlantUML de Benkan
+' Inclure en haut de chaque diagramme :
+'   !include ../commun/style.iuml
+' Modifier ce fichier change l'apparence de TOUS les diagrammes.
+' ============================================================
+
+' Résolution des images exportées (lisible une fois imprimé dans Word)
+skinparam dpi 150
+
+' Police : Times New Roman, comme le corps du mémoire (guide ISTA)
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 12
+
+' Rendu sobre, adapté à l'impression
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+
+' Acteurs et cas d'utilisation
+skinparam actorBorderColor #333333
+skinparam actorBackgroundColor white
+skinparam usecaseBorderColor #333333
+skinparam usecaseBackgroundColor #F5F5F5
+skinparam packageStyle rectangle
+
+' Classes
+skinparam classBorderColor #333333
+skinparam classBackgroundColor white
+skinparam classHeaderBackgroundColor #EEEEEE
+
+' Séquences
+skinparam sequenceLifeLineBorderColor #666666
+skinparam participantBorderColor #333333
+skinparam participantBackgroundColor white
+
+' Activités et états
+skinparam activityBorderColor #333333
+skinparam activityBackgroundColor white
+skinparam stateBorderColor #333333
+skinparam stateBackgroundColor white
