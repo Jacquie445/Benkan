@@ -11,6 +11,7 @@ binôme ne l'a pas validée.
 | [ACTEURS.md](ACTEURS.md) | Qui utilise le système, et avec quels besoins et contraintes | À compléter |
 | [CAS_UTILISATION.md](CAS_UTILISATION.md) | Ce que chaque acteur peut faire, sous forme de cas d'utilisation | À rédiger après le périmètre |
 | [DECISIONS.md](DECISIONS.md) | Journal des décisions techniques et de conception, avec leurs raisons | Tenu à jour |
+| [../uml/](../uml/README.md) | Diagrammes UML en PlantUML (sources, conventions de nommage, export) | Structure en place, aucun diagramme validé |
 
 ## Ordre conseillé
 
@@ -18,7 +19,10 @@ binôme ne l'a pas validée.
 2. Compléter les acteurs.
 3. Rédiger les cas d'utilisation, puis les diagrammes UML (cas
    d'utilisation, classes, séquence), qui doivent rester cohérents
-   avec ces documents.
+   avec ces documents. Les diagrammes se trouvent dans
+   [docs/uml/](../uml/README.md) et suivent les conventions décrites
+   dans son README (un fichier `.puml` par diagramme, préfixes `cu-`,
+   `seq-`, `cls-`...).
 
 ## Règle de cohérence
 
