@@ -1,0 +1,99 @@
+# =====================================================================
+# Intégration continue (CI) du projet Benkan
+#
+# À chaque push et à chaque pull request, GitHub lance une machine
+# virtuelle neuve qui compile et teste les trois projets. Si une étape
+# échoue, le commit est marqué en rouge sur GitHub.
+#
+# Intérêt : prouver que le projet se construit sur une machine propre,
+# avec les versions écrites dans docs/ENVIRONNEMENT.md, et pas
+# seulement sur le poste d'une développeuse.
+#
+# Les trois jobs (api, admin, mobile) tournent en parallèle et sont
+# indépendants : un échec dans l'un n'empêche pas les autres de tourner.
+# =====================================================================
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Le workflow lit seulement le code : aucun droit d'écriture.
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: api (Spring Boot)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+
+      # Installe le JDK Temurin 25, même distribution et même version
+      # majeure que sur les postes de développement.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # Compile, lance les tests et construit le .jar.
+      - name: Compilation et tests
+        run: ./mvnw -B -ntp verify
+
+  admin:
+    name: admin (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.17.0'
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      # "npm ci" installe exactement les versions du package-lock.json.
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Compilation
+        run: npm run build
+
+      - name: Tests unitaires
+        run: npm test -- --watch=false
+
+  mobile:
+    name: mobile (Expo)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.17.0'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      # Vérifie que les versions des paquets sont celles attendues par
+      # le SDK Expo installé. Attention : cette commande interroge les
+      # serveurs d'Expo. Quand Expo publie un correctif (par exemple
+      # 58.1.2 -> 58.1.4), elle échoue jusqu'à la mise à jour du
+      # projet avec "npx expo install --fix".
+      - name: Cohérence des versions Expo
+        run: npx expo install --check
+
+      - name: Contrôle des types TypeScript
+        run: npx tsc --noEmit

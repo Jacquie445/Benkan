@@ -1,0 +1,73 @@
+# =====================================================================
+# .gitignore racine du dépôt Benkan
+# Les sous-projets (api/, admin/, mobile/) peuvent avoir leur propre
+# .gitignore, généré par leur outil officiel. Les deux s'additionnent.
+# =====================================================================
+
+# ----- Secrets et configuration locale -----
+# Les vrais fichiers .env ne doivent jamais être committés.
+# Seul .env.example (sans valeur secrète) est versionné.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p8
+*.p12
+*.keystore
+!debug.keystore
+
+# ----- Node.js / npm (admin/ et mobile/) -----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+# ----- Angular (admin/) -----
+.angular/
+dist/
+out-tsc/
+coverage/
+
+# ----- Expo / React Native (mobile/) -----
+.expo/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+# Dossiers natifs générés par "expo prebuild" (non versionnés tant
+# que le projet utilise le flux géré par Expo)
+/mobile/android/
+/mobile/ios/
+
+# ----- Java / Maven (api/) -----
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# ----- Éditeurs et IDE -----
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.factorypath
+.sts4-cache/
+nbproject/
+*.swp
+*~
+
+# ----- Systèmes d'exploitation -----
+.DS_Store
+Thumbs.db
+desktop.ini

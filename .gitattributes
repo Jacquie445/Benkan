@@ -1,0 +1,42 @@
+# =====================================================================
+# .gitattributes racine du dépôt Benkan
+#
+# But : avoir les mêmes fins de ligne pour tout le monde, quel que soit
+# le système (Windows, macOS, Linux).
+# - Windows termine les lignes par CRLF, Linux et macOS par LF.
+# - Sans règle, git peut convertir les fichiers à l'extraction sous
+#   Windows. Un script shell comme api/mvnw ne marche plus s'il est en
+#   CRLF.
+#
+# Règle choisie : tous les fichiers texte sont stockés et extraits en
+# LF, sauf les scripts Windows (.cmd, .bat), qui doivent rester en CRLF.
+# Les éditeurs récents (VS Code, IntelliJ) gèrent très bien le LF sous
+# Windows.
+# =====================================================================
+
+# Par défaut : git détecte les fichiers texte et les met en LF.
+* text=auto eol=lf
+
+# Scripts shell : toujours LF, sinon ils ne s'exécutent pas.
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Scripts Windows : toujours CRLF.
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+# Fichiers binaires : aucune conversion.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.jar  binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary
+*.mp3  binary
+*.m4a  binary
+*.wav  binary
