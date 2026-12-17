@@ -55,6 +55,15 @@ validation), **Remplacée** (par une décision plus récente).
 - **Raison :** vérifier à chaque push que les trois projets se
   construisent et que leurs tests passent sur une machine neuve.
 
+### D-09 : Endpoint technique `GET /api/version`
+- **Date :** 2026-12-17. **Statut :** Validée.
+- **Raison :** savoir quelle version de l'API tourne, et disposer d'un
+  point simple pour tester plus tard la communication avec `admin/`
+  et `mobile/`. Ce n'est pas une fonctionnalité métier.
+- **Détails :** les routes de l'application sont préfixées par `/api`.
+  La version vient du `pom.xml`, par filtrage Maven, pour n'être écrite
+  qu'à un seul endroit.
+
 ## Décisions en attente
 
 | Sujet | Options envisagées | Remarque |
