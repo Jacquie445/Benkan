@@ -64,11 +64,20 @@ validation), **Remplacée** (par une décision plus récente).
   La version vient du `pom.xml`, par filtrage Maven, pour n'être écrite
   qu'à un seul endroit.
 
+### D-10 : Pas de licence MIT, suppression de `mobile/LICENSE`
+- **Date :** 2026-12-17. **Statut :** Validée.
+- **Décision :** aucune licence MIT n'est ajoutée au projet. Le fichier
+  `mobile/LICENSE`, généré par le modèle Expo, est supprimé.
+- **Raison :** ce fichier contenait la licence MIT d'Expo (copyright
+  650 Industries). Le garder pouvait laisser croire que le code de
+  Benkan est publié sous cette licence. Les licences des
+  bibliothèques Expo restent valables de leur côté : elles sont
+  fournies avec chaque paquet dans `node_modules`.
+
 ## Décisions en attente
 
 | Sujet | Options envisagées | Remarque |
 |---|---|---|
 | Base de données | PostgreSQL envisagé | Ne rien configurer avant validation (CLAUDE.md) |
-| Licence du projet | À choisir | `mobile/LICENSE` contient pour l'instant la licence MIT du modèle Expo |
 | Navigation mobile | À choisir | Après la définition des parcours |
 | Périmètre de la V1 | Voir `PERIMETRE_V1.md` | Bloque tout développement métier |
