@@ -126,12 +126,18 @@ Généré avec la commande officielle
 
 | Élément | Version installée | Contrainte dans `package.json` |
 |---|---|---|
-| Expo SDK (`expo`) | 58.1.2 | `~58.1.2` |
+| Expo SDK (`expo`) | 58.1.4 | `~58.1.4` |
 | React Native | 0.88.2 | `0.88.2` |
 | React | 19.3.0 | `19.3.0` |
 | TypeScript | 6.0.3 | `~6.0.3` |
 | `expo-status-bar` | 58.0.6 | `~58.0.6` |
 | `@types/react` | 19.3.3 | `~19.3.0` |
+
+Historique : le projet a été généré le 2026-12-10 avec Expo 58.1.2.
+Le 2026-12-17, `npx expo install --check` a signalé la version 58.1.4
+comme attendue. Le projet a été mis à jour avec
+`npx expo install --fix`, puis revérifié (contrôle des versions,
+contrôle des types, bundle Android).
 
 ## 4. Vérifications réalisées (2026-12-10)
 
