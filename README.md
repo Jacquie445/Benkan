@@ -20,7 +20,7 @@ minimaux générés par les outils officiels.
 | `api/` | API REST en Spring Boot (Java) |
 | `admin/` | Interface web d'administration en Angular (TypeScript) |
 | `mobile/` | Application mobile en React Native avec Expo (TypeScript) |
-| `docs/` | Documentation du projet, dont `docs/ENVIRONNEMENT.md` (outils et versions) |
+| `docs/` | Documentation du projet : `docs/ENVIRONNEMENT.md` (outils et versions) et `docs/conception/` (périmètre, acteurs, cas d'utilisation, décisions) |
 
 ## Prérequis
 
